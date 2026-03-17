@@ -50,6 +50,29 @@ Function.prototype.myCall = function(...args){
 printName.myCall(name ,"india", "country" );
 
 
+let printName100 = function(country, city){
+    console.log(this.firstName + " " + this.lastName +" " + country +" "+ city);
+
+}
+
+let fn = printName100.bind(name , "india", "delhi");
+fn();
+//Pollyfill for bind
+Function.prototype.myBind = function(...args){
+
+    return function(){
+        let fn = this;
+
+        let obj = args.slice(1);
+
+        return fn.apply(obj, [...args]);
+
+
+
+    }
+
+}
+
 
 
 
